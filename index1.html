@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMMAN EVENING SNACKS - Fresh & Tasty Evening Snacks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBk-Hvt0nR_yu3owoXF25MjEumkFV68TeM",
+            authDomain: "html-c51a1.firebaseapp.com",
+            projectId: "html-c51a1",
+            storageBucket: "html-c51a1.firebasestorage.app",
+            messagingSenderId: "397142222696",
+            appId: "1:397142222696:web:e23cec3175de03350a18dd",
+            measurementId: "G-N4RE9WFFR4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Make db available globally
+        window.db = db;
+        window.doc = (path) => db.doc(path);
+        window.getDoc = (ref) => ref.get();
+        window.setDoc = (ref, data) => ref.set(data);
+        window.collection = (path) => db.collection(path);
+        window.getDocs = (ref) => ref.get();
+        window.addDoc = (ref, data) => ref.add(data);
+        window.updateDoc = (ref, data) => ref.update(data);
+        window.deleteDoc = (ref) => ref.delete();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff6b35;
+            --dark-orange: #e85a2f;
+            --light-orange: #ff8c5a;
+            --red: #ff4444;
+            --yellow: #ffd700;
+            --brown: #8B4513;
+            --light-brown: #a0522d;
+            --bg-dark: #1a1a1a;
+            --bg-darker: #121212;
+            --bg-card: #2d2d2d;
+            --bg-card-hover: #3a3a3a;
+            --text-dark: #e0e0e0;
+            --text-light: #b0b0b0;
+            --text-muted: #888888;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --border-color: #404040;
+            --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--red) 50%, var(--yellow) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .call-btn, .whatsapp-btn, .admin-btn, .search-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .call-btn:hover, .whatsapp-btn:hover, .admin-btn:hover, .search-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            border-color: #25D366;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            padding: 1rem;
+            box-shadow: 0 4px 10px var(--shadow);
+            z-index: 999;
+        }
+
+        .search-container.active {
+            display: block;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            background: var(--bg-darker);
+            color: var(--text-dark);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-orange), var(--red), var(--yellow));
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--red) 50%, var(--yellow) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button.whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        /* Menu Section */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-orange);
+            color: var(--white);
+            border-color: var(--primary-orange);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            background: var(--bg-card-hover);
+        }
+
+        .menu-card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--light-orange), var(--light-brown));
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card-name {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .menu-card-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-card-customization {
+            color: var(--primary-orange);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .menu-card-price {
+            font-size: 1.8rem;
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin: auto 0 1rem 0;
+        }
+
+        .menu-card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn, .order-btn {
+            background: var(--primary-orange);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover, .order-btn:hover {
+            background: var(--dark-orange);
+            transform: scale(1.02);
+        }
+
+        .order-btn {
+            background: #25D366;
+        }
+
+        .order-btn:hover {
+            background: #20ba5a;
+        }
+
+        /* Admin Section */
+        .admin-section {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn-action {
+            background: var(--primary-orange);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .admin-btn-action:hover {
+            background: var(--dark-orange);
+        }
+
+        .admin-btn-action.danger {
+            background: var(--red);
+        }
+
+        .admin-btn-action.danger:hover {
+            background: #cc0000;
+        }
+
+        .edit-btn, .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--border-color);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            opacity: 0;
+        }
+
+        .menu-card:hover .edit-btn,
+        .menu-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .edit-btn {
+            right: 50px;
+            color: var(--primary-orange);
+        }
+
+        .delete-btn {
+            color: var(--red);
+        }
+
+        .edit-btn:hover, .delete-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: var(--bg-darker);
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Drag & Drop Image Upload */
+        .image-upload-area {
+            border: 3px dashed var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            background: var(--bg-darker);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .image-upload-area.dragover {
+            border-color: var(--primary-orange);
+            background: var(--bg-card);
+            transform: scale(1.02);
+        }
+
+        .image-upload-area input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        .image-upload-icon {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview-container {
+            margin-top: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .remove-image-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .submit-btn {
+            background: var(--primary-orange);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-orange);
+            transform: scale(1.02);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            margin-top: 0.25rem;
+        }
+
+        .contact-item h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+        }
+
+        .editable-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .editable-address input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--bg-darker);
+            color: var(--text-dark);
+        }
+
+        .edit-address-btn {
+            background: var(--primary-orange);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        /* Login Modal */
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-card) 100%);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px var(--shadow);
+            z-index: 3000;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>AMMAN EVENING SNACKS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="search-toggle" id="searchToggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="tel:8675561000" class="call-btn">
+                    <i class="fas fa-phone"></i> Call
+                </a>
+                <a href="https://wa.me/918675561000?text=Hello! I'd like to place an order." target="_blank" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Order
+                </a>
+                <button class="admin-btn" id="adminBtn">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+            </div>
+        </div>
+        <div class="search-container" id="searchContainer">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search snacks...">
+                <button class="cta-button" style="padding: 0.75rem 1.5rem;" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <h1>AMMAN EVENING SNACKS</h1>
+        <p class="tagline">Fresh & Tasty Evening Snacks</p>
+        <div class="cta-buttons">
+            <a href="tel:8675561000" class="cta-button">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+            <a href="https://wa.me/918675561000?text=Hello! I'd like to place an order." target="_blank" class="cta-button whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp Order
+            </a>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeLogin">&times;</button>
+            <h2 style="color: var(--text-dark); margin-bottom: 1.5rem; text-align: center;">Admin Login</h2>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menu Management Section (Admin) -->
+    <section id="admin-section" class="hidden">
+        <h2 class="section-title">Menu Management</h2>
+        <div class="admin-section">
+            <div class="admin-controls">
+                <button class="admin-btn-action" onclick="openAddProductModal()">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+                <button class="admin-btn-action" onclick="toggleAdminSection()">
+                    <i class="fas fa-eye-slash"></i> Hide Admin Panel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeProductModal">&times;</button>
+            <h2 style="color: var(--text-dark); margin-bottom: 1.5rem;" id="productModalTitle">Add New Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required placeholder="e.g., Samosa">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (₹) *</label>
+                    <input type="number" id="productPrice" required min="1" placeholder="e.g., 30">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" placeholder="Optional description of the product"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <select id="productCategory" required>
+                        <option value="savory">Savory</option>
+                        <option value="sweet">Sweet</option>
+                        <option value="special">Special</option>
+                        <option value="beverages">Beverages</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productCustomization">Customization Name</label>
+                    <input type="text" id="productCustomization" placeholder="e.g., Extra Spice, Cheese, Combo">
+                </div>
+                <div class="form-group">
+                    <label>Product Image *</label>
+                    <div class="image-upload-area" id="imageUploadArea">
+                        <input type="file" id="productImage" accept="image/*" required>
+                        <div>
+                            <i class="fas fa-cloud-upload-alt image-upload-icon"></i>
+                            <p>Drag & drop image here or click to upload</p>
+                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.5rem;">Click to replace image</p>
+                        </div>
+                    </div>
+                    <div id="imagePreviewContainer" style="margin-top: 1rem; display: none;">
+                        <div class="image-preview-container">
+                            <img id="imagePreview" class="image-preview" src="" alt="Preview">
+                            <button type="button" class="remove-image-btn" onclick="removeImage()">&times;</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="productSubmitBtn">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('savory')">Savory</button>
+            <button class="filter-btn" onclick="filterMenu('sweet')">Sweet</button>
+            <button class="filter-btn" onclick="filterMenu('special')">Special</button>
+            <button class="filter-btn" onclick="filterMenu('beverages')">Beverages</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="color: var(--text-dark); margin-bottom: 1.5rem;">Get in Touch</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:8675561000" style="color: var(--primary-orange); text-decoration: none;">8675561000</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div style="flex: 1;">
+                        <h3>Address</h3>
+                        <div class="editable-address">
+                            <input type="text" id="shopAddress" value="Enter your shop address here" style="display: none;">
+                            <p id="addressDisplay" style="color: var(--text-light); margin: 0;">Enter your shop address here</p>
+                            <button type="button" class="edit-address-btn" id="editAddressBtn" onclick="toggleAddressEdit()">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h3>WhatsApp Order</h3>
+                        <a href="https://wa.me/918675561000?text=Hello! I'd like to place an order." target="_blank" 
+                           style="color: var(--primary-orange); text-decoration: none;">
+                            Click to order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 AMMAN EVENING SNACKS. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.9;">Made with ❤️ for snack lovers</p>
+    </footer>
+
+    <script>
+        // Data Management
+        let products = [];
+        let currentFilter = 'all';
+        let isAdminLoggedIn = false;
+        let editingProductId = null;
+
+        // Load data from Firestore
+        async function loadData() {
+            try {
+                // Load products
+                const productsRef = collection(window.db, 'products');
+                const productsSnapshot = await getDocs(productsRef);
+                if (!productsSnapshot.empty) {
+                    products = productsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                } else {
+                    // Sample products
+                    products = [
+                        {
+                            id: '1',
+                            name: "Samosa",
+                            price: 30,
+                            category: "savory",
+                            description: "Crispy fried pastry filled with spiced potatoes",
+                            customization: "Extra Spice",
+                            image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop"
+                        },
+                        {
+                            id: '2',
+                            name: "Murukku",
+                            price: 25,
+                            category: "savory",
+                            description: "Crunchy spiral-shaped snack",
+                            customization: "",
+                            image: "https://images.unsplash.com/photo-1598515213692-2e8c3c9a9b8f?w=400&h=300&fit=crop"
+                        }
+                    ];
+                    await saveData();
+                }
+
+                // Load address
+                const settingsRef = doc(window.db, 'settings', 'address');
+                const settingsDoc = await getDoc(settingsRef);
+                if (settingsDoc.exists()) {
+                    document.getElementById('addressDisplay').textContent = settingsDoc.data().value || 'Enter your shop address here';
+                } else {
+                    document.getElementById('addressDisplay').textContent = 'Enter your shop address here';
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showNotification('Failed to load data. Check your internet connection.');
+                // Fallback to localStorage if Firestore fails
+                const savedProducts = localStorage.getItem('ammanProducts');
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                }
+                const savedAddress = localStorage.getItem('ammanAddress');
+                if (savedAddress) {
+                    document.getElementById('addressDisplay').textContent = savedAddress;
+                }
+            }
+        }
+
+        // Save data to Firestore
+        async function saveData() {
+            try {
+                // Save products
+                const productsRef = collection(window.db, 'products');
+                // Clear existing and add new (simple approach; in production, use batch)
+                const existingDocs = await getDocs(productsRef);
+                existingDocs.forEach(async (docSnap) => {
+                    await deleteDoc(doc(window.db, 'products', docSnap.id));
+                });
+                for (const product of products) {
+                    await addDoc(productsRef, { ...product, id: undefined }); // Remove id as Firestore generates it
+                }
+            } catch (error) {
+                console.error('Error saving data:', error);
+                showNotification('Failed to save data. Check your internet connection.');
+                // Fallback to localStorage
+                localStorage.setItem('ammanProducts', JSON.stringify(products));
+            }
+        }
+
+        // Render menu
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            let filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(product => product.category === currentFilter);
+
+            if (filteredProducts.length === 0) {
+                menuGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-light);">No products found in this category.</p>';
+                return;
+            }
+
+            menuGrid.innerHTML = filteredProducts.map(product => `
+                <div class="menu-card">
+                    <img src="${product.image}" alt="${product.name}" class="menu-card-image" 
+                         onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(product.name)}'">
+                    ${isAdminLoggedIn ? `
+                        <button class="edit-btn" onclick="editProduct(${product.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="delete-btn" onclick="deleteProduct(${product.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    ` : ''}
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-name">${product.name}</h3>
+                        <p class="menu-card-category">${product.category}</p>
+                        ${product.customization ? `<p class="menu-card-customization">✨ ${product.customization}</p>` : ''}
+                        ${product.description ? `<p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">${product.description}</p>` : ''}
+                        <p class="menu-card-price">₹${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter menu
+        function filterMenu(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderMenu();
+        }
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (!searchTerm) {
+                renderMenu();
+                return;
+            }
+
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                (product.description && product.description.toLowerCase().includes(searchTerm)) ||
+                (product.customization && product.customization.toLowerCase().includes(searchTerm))
+            );
+
+            const menuGrid = document.getElementById('menuGrid');
+            if (filteredProducts.length === 0) {
+                menuGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-light);">No products found matching your search.</p>';
+                return;
+            }
+
+            menuGrid.innerHTML = filteredProducts.map(product => `
+                <div class="menu-card">
+                    <img src="${product.image}" alt="${product.name}" class="menu-card-image" 
+                         onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(product.name)}'">
+                    ${isAdminLoggedIn ? `
+                        <button class="edit-btn" onclick="editProduct(${product.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="delete-btn" onclick="deleteProduct(${product.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    ` : ''}
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-name">${product.name}</h3>
+                        <p class="menu-card-category">${product.category}</p>
+                        ${product.customization ? `<p class="menu-card-customization">✨ ${product.customization}</p>` : ''}
+                        ${product.description ? `<p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">${product.description}</p>` : ''}
+                        <p class="menu-card-price">₹${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Functions
+        function toggleAdminSection() {
+            const adminSection = document.getElementById('admin-section');
+            adminSection.classList.toggle('hidden');
+        }
+
+        // Login
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            if (isAdminLoggedIn) {
+                isAdminLoggedIn = false;
+                document.getElementById('adminBtn').innerHTML = '<i class="fas fa-user-shield"></i> Admin';
+                document.getElementById('admin-section').classList.add('hidden');
+                renderMenu();
+                showNotification('Logged out successfully');
+            } else {
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Admin credentials: THILAK / THILAK123$
+            if (username === 'THILAK' && password === 'THILAK123$') {
+                isAdminLoggedIn = true;
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('adminBtn').innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                document.getElementById('admin-section').classList.remove('hidden');
+                renderMenu();
+                showNotification('Admin login successful!');
+                this.reset();
+            } else {
+                showNotification('Invalid credentials!');
+            }
+        });
+
+        document.getElementById('closeLogin').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.remove('active');
+        });
+
+        // Product Management
+        function openAddProductModal() {
+            editingProductId = null;
+            document.getElementById('productModalTitle').textContent = 'Add New Product';
+            document.getElementById('productSubmitBtn').textContent = 'Add Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            editingProductId = id;
+            document.getElementById('productModalTitle').textContent = 'Edit Product';
+            document.getElementById('productSubmitBtn').textContent = 'Update Product';
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productDescription').value = product.description || '';
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productCustomization').value = product.customization || '';
+            
+            if (product.image) {
+                document.getElementById('imagePreview').src = product.image;
+                document.getElementById('imagePreviewContainer').style.display = 'block';
+            }
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products = products.filter(p => p.id !== id);
+                await saveData();
+                renderMenu();
+                showNotification('Product deleted successfully!');
+            }
+        }
+
+        // Image Upload with Drag & Drop
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const productImageInput = document.getElementById('productImage');
+
+        // Drag and drop events
+        imageUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.add('dragover');
+        });
+
+        imageUploadArea.addEventListener('dragleave', () => {
+            imageUploadArea.classList.remove('dragover');
+        });
+
+        imageUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleImageFile(files[0]);
+            }
+        });
+
+        productImageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showNotification('Please select an image file');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('imagePreview').src = e.target.result;
+                document.getElementById('imagePreviewContainer').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('productImage').value = '';
+            document.getElementById('imagePreview').src = '';
+        }
+
+        // Product Form Submit
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const description = document.getElementById('productDescription').value;
+            const category = document.getElementById('productCategory').value;
+            const customization = document.getElementById('productCustomization').value;
+            const imageFile = document.getElementById('productImage').files[0];
+            const imagePreview = document.getElementById('imagePreview').src;
+
+            let imageData = imagePreview;
+
+            // If new file selected, read it
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageData = e.target.result;
+                    saveProduct(name, price, description, category, customization, imageData);
+                };
+                reader.readAsDataURL(imageFile);
+            } else if (imagePreview && imagePreview.startsWith('data:')) {
+                // Use existing preview if no new file
+                saveProduct(name, price, description, category, customization, imageData);
+            } else if (editingProductId) {
+                // Keep existing image if editing and no new image
+                const existingProduct = products.find(p => p.id === editingProductId);
+                imageData = existingProduct ? existingProduct.image : '';
+                saveProduct(name, price, description, category, customization, imageData);
+            } else {
+                showNotification('Please select an image');
+                return;
+            }
+        });
+
+        async function saveProduct(name, price, description, category, customization, imageData) {
+            if (editingProductId) {
+                // Update existing product
+                const index = products.findIndex(p => p.id === editingProductId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        name,
+                        price,
+                        description,
+                        category,
+                        customization,
+                        image: imageData
+                    };
+                }
+                showNotification('Product updated successfully!');
+            } else {
+                // Add new product
+                const newProduct = {
+                    id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                    name,
+                    price,
+                    description,
+                    category,
+                    customization,
+                    image: imageData
+                };
+                products.push(newProduct);
+                showNotification('Product added successfully!');
+            }
+
+            await saveData();
+            renderMenu();
+            document.getElementById('productModal').classList.remove('active');
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+        }
+
+        document.getElementById('closeProductModal').addEventListener('click', () => {
+            document.getElementById('productModal').classList.remove('active');
+        });
+
+        // Address Management
+        async function toggleAddressEdit() {
+            const addressInput = document.getElementById('shopAddress');
+            const addressDisplay = document.getElementById('addressDisplay');
+            const editBtn = document.getElementById('editAddressBtn');
+
+            if (addressInput.style.display === 'none') {
+                addressInput.style.display = 'block';
+                addressInput.value = addressDisplay.textContent;
+                addressDisplay.style.display = 'none';
+                editBtn.innerHTML = '<i class="fas fa-save"></i>';
+                addressInput.focus();
+            } else {
+                const newAddress = addressInput.value.trim();
+                if (newAddress) {
+                    addressDisplay.textContent = newAddress;
+                    try {
+                        await setDoc(doc(window.db, 'settings', 'address'), { value: newAddress });
+                        showNotification('Address updated successfully!');
+                    } catch (error) {
+                        console.error('Error saving address:', error);
+                        showNotification('Failed to save address. Check your internet connection.');
+                        // Fallback to localStorage
+                        localStorage.setItem('ammanAddress', newAddress);
+                    }
+                }
+                addressInput.style.display = 'none';
+                addressDisplay.style.display = 'block';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+            }
+        }
+
+        // Search toggle
+        document.getElementById('searchToggle').addEventListener('click', () => {
+            const searchContainer = document.getElementById('searchContainer');
+            searchContainer.classList.toggle('active');
+            if (searchContainer.classList.contains('active')) {
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        // Search on enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Navigation smooth scroll
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.pageYOffset + 150;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize
+        (async () => {
+            await loadData();
+            renderMenu();
+        })();
+    </script>
+</body>
+</html>
